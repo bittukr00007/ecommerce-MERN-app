@@ -10,6 +10,8 @@ import Orders from "./pages/Orders";
 import AdminOrders from "./pages/AdminOrders";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import AdminProducts from "./pages/AdminProducts";
+import AdminRoutes from "./components/AdminRoute";
 
 function App() {
   return (
@@ -44,6 +46,14 @@ function App() {
               <AdminOrders />
             </AdminRoute>
           }
+        />
+        <Route
+          path="/admin/products"
+          element={
+            <AdminRoute>
+              <AdminProducts/>
+            </AdminRoute>
+          }  
         />
       </Routes>
     </div>

@@ -37,12 +37,21 @@ const Navbar = () => {
               Orders
             </Link>
             {user.role === "admin" && (
-              <Link
-                to="/admin/orders"
-                className="text-amber-400 hover:text-amber-300"
-              >
-                Admin
-              </Link>
+              <>
+                <Link
+                  to="/admin/products"
+                  className="text-amber-400 hover:text-amber-300"
+                >
+                  Manage Products
+                </Link>
+
+                <Link
+                  to="/admin/orders"
+                  className="text-amber-400 hover:text-amber-300"
+                >
+                  Manage Orders
+                </Link>
+              </>
             )}
             <span className="text-slate-400">Hi, {user.name}</span>
             <button

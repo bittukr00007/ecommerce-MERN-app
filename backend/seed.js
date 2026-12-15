@@ -10,7 +10,7 @@ const sampleProducts = [
     description: "Over-ear headphones with active noise cancellation and 30-hour battery life.",
     price: 59.99,
     category: "electronics",
-    imageUrl: "",
+    imageUrl: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
     stock: 25,
     rating: 4.3,
   },
