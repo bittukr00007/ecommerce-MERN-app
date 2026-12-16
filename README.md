@@ -1,91 +1,287 @@
 # ShopMERN — Full-Stack E-Commerce App
 
-A complete MERN stack e-commerce application with JWT authentication,
-product catalog, cart, and order management.
+A complete **MERN Stack E-Commerce Application** with JWT authentication, product catalog, shopping cart, order management, and admin product management.
 
-## Stack
-- **Frontend:** React (Vite), React Router, Tailwind CSS, Axios
+## 🚀 Tech Stack
+
+- **Frontend:** React.js (Vite), React Router, Tailwind CSS, Axios
 - **Backend:** Node.js, Express.js
 - **Database:** MongoDB (Mongoose)
-- **Auth:** JWT (JSON Web Tokens), bcrypt password hashing
+- **Authentication:** JWT (JSON Web Tokens)
+- **Password Security:** bcryptjs
 
-## Features
-- User registration/login with hashed passwords and JWT auth
-- Role-based access (customer / admin) via middleware
-- Product listing with search (MongoDB text index), category filter, and pagination
-- Server-side cart tied to the logged-in user (persists across sessions/devices)
-- Checkout flow that validates stock, creates an order, and decrements inventory
-- Order history per user
-- Admin-only routes for creating/editing/deleting products and viewing all orders
+## ✨ Features
 
-## Project Structure
-```
+### 👤 User Features
+
+- User registration and login with hashed passwords
+- JWT-based authentication
+- Role-based access control (Customer / Admin)
+- Browse and search products
+- Filter products by category
+- Product pagination
+- View individual product details
+- Add products to cart
+- Update cart quantities and remove items
+- Server-side cart linked to the logged-in user
+- Cart persistence across sessions and devices
+- Checkout and place orders
+- Stock validation during checkout
+- Automatic inventory updates after order placement
+- View personal order history
+
+### 🛠️ Admin Features
+
+- Protected admin-only routes
+- Add new products
+- Edit existing products
+- Delete products
+- Manage product name, price, category, stock, description, and image URL
+- View all customer orders
+- Update order status
+
+### ⚙️ Backend Features
+
+- RESTful API architecture
+- MongoDB database integration using Mongoose
+- Authentication and authorization middleware
+- Server-side cart management
+- Stock validation and inventory management
+- Order creation and management
+
+## 📁 Project Structure
+
+```text
 ecommerce-app/
+│
 ├── backend/
-│   ├── config/db.js
-│   ├── models/        (User, Product, Order)
-│   ├── middleware/auth.js
-│   ├── routes/         (auth, products, cart, orders)
-│   └── server.js
-└── frontend/
-    └── src/
-        ├── api/axios.js
-        ├── context/     (AuthContext, CartContext)
-        ├── components/  (Navbar, ProductCard, PrivateRoute)
-        └── pages/       (Home, ProductDetail, Cart, Checkout, Orders, Login, Register)
+│   ├── config/
+│   │   └── db.js
+│   │
+│   ├── middleware/
+│   │   └── auth.js
+│   │
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Product.js
+│   │   └── Order.js
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── productRoutes.js
+│   │   ├── cartRoutes.js
+│   │   └── orderRoutes.js
+│   │
+│   ├── seed.js
+│   ├── server.js
+│   ├── package.json
+│   └── package-lock.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   │   └── axios.js
+│   │   │
+│   │   ├── components/
+│   │   │   ├── AdminRoute.jsx
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── PrivateRoute.jsx
+│   │   │   └── ProductCard.jsx
+│   │   │
+│   │   ├── context/
+│   │   │   ├── AuthContext.jsx
+│   │   │   └── CartContext.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── AdminOrders.jsx
+│   │   │   ├── AdminProducts.jsx
+│   │   │   ├── Cart.jsx
+│   │   │   ├── Checkout.jsx
+│   │   │   ├── Home.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Orders.jsx
+│   │   │   ├── ProductDetail.jsx
+│   │   │   └── Register.jsx
+│   │   │
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   │
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   └── postcss.config.js
+│
+└── README.md
 ```
 
-## Setup
+## 💻 Installation and Setup
 
-### 1. Backend
+### 1. Clone the Repository
+
+```bash
+git clone <your-github-repository-url>
+cd ecommerce-app
+```
+
+### 2. Backend Setup
+
 ```bash
 cd backend
 npm install
-cp .env.example .env
-# edit .env: set MONGO_URI (local Mongo or MongoDB Atlas) and JWT_SECRET
+```
+
+Create a `.env` file inside the `backend` folder:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+JWT_EXPIRES_IN=7d
+```
+
+Start the backend server:
+
+```bash
 npm run dev
 ```
-Server runs on `http://localhost:5000`.
 
-### 2. Frontend
+**Backend URL:** `http://localhost:5000`
+
+### 3. Frontend Setup
+
+Open another terminal:
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-App runs on `http://localhost:5173` and proxies `/api` calls to the backend.
 
-### 3. Create an admin user (optional)
-Register normally via the app, then manually update that user's `role` field
-to `"admin"` in MongoDB (e.g. via MongoDB Compass or the mongo shell) to
-unlock the admin-only product/order routes.
+**Frontend URL:** `http://localhost:5173`
 
-## API Endpoints
+The frontend uses Vite to proxy `/api` requests to the backend server.
 
-| Method | Route                    | Auth       | Description                      |
-|--------|---------------------------|------------|-----------------------------------|
-| POST   | /api/auth/register        | Public     | Create account                   |
-| POST   | /api/auth/login           | Public     | Log in, get JWT                  |
-| GET    | /api/auth/profile         | User       | Get logged-in user                |
-| GET    | /api/products              | Public     | List/search/filter products       |
-| GET    | /api/products/:id         | Public     | Get single product                |
-| POST   | /api/products              | Admin      | Create product                    |
-| PUT    | /api/products/:id         | Admin      | Update product                    |
-| DELETE | /api/products/:id         | Admin      | Delete product                    |
-| GET    | /api/cart                  | User       | Get current user's cart           |
-| POST   | /api/cart                  | User       | Add item to cart                  |
-| PUT    | /api/cart/:productId       | User       | Update item quantity              |
-| DELETE | /api/cart/:productId       | User       | Remove item from cart             |
-| POST   | /api/orders                | User       | Place order from cart             |
-| GET    | /api/orders/my             | User       | List own orders                   |
-| GET    | /api/orders/:id            | User/Admin | Get single order                  |
-| GET    | /api/orders                 | Admin      | List all orders                   |
-| PUT    | /api/orders/:id/status     | Admin      | Update order status               |
+## 🔐 Admin Account Setup
 
-## Notes / Next Steps
-- Add product seed data (a `seed.js` script with `mongoose` inserts) to populate
-  the catalog for testing.
-- Payment integration (Stripe/Razorpay) is not included — `paymentStatus` on
-  Order is a placeholder for that.
-- Add image upload (e.g. Cloudinary/Multer) instead of relying on `imageUrl` strings.
-- Add automated tests (Jest + Supertest for backend, React Testing Library for frontend).
+To access admin features:
+
+1. Register a normal account through the application.
+2. Open **MongoDB Compass**.
+3. Connect to your MongoDB database.
+4. Open the `users` collection.
+5. Find your registered user.
+6. Change the `role` field from `"customer"` to `"admin"`.
+7. Log in again to access admin features.
+
+## 📡 API Endpoints
+
+### Authentication APIs
+
+**Base URL:** `/api/auth`
+
+| Method | Route | Auth | Description |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | Public | Create account |
+| `POST` | `/api/auth/login` | Public | Login and get JWT |
+| `GET` | `/api/auth/profile` | User | Get logged-in user profile |
+
+### Product APIs
+
+**Base URL:** `/api/products`
+
+| Method | Route | Auth | Description |
+|---|---|---|---|
+| `GET` | `/api/products` | Public | List, search, filter and paginate products |
+| `GET` | `/api/products/:id` | Public | Get single product |
+| `POST` | `/api/products` | Admin | Create product |
+| `PUT` | `/api/products/:id` | Admin | Update product |
+| `DELETE` | `/api/products/:id` | Admin | Delete product |
+
+**Product Search Example:**
+
+```text
+GET /api/products?keyword=shoes&category=footwear&page=1&limit=12
+```
+
+**Supported Query Parameters:**
+
+- `keyword` — Search products by keyword
+- `category` — Filter products by category
+- `page` — Select page number
+- `limit` — Number of products per page
+
+### Cart APIs
+
+**Base URL:** `/api/cart`
+
+| Method | Route | Auth | Description |
+|---|---|---|---|
+| `GET` | `/api/cart` | User | Get current user's cart |
+| `POST` | `/api/cart` | User | Add item to cart |
+| `PUT` | `/api/cart/:productId` | User | Update item quantity |
+| `DELETE` | `/api/cart/:productId` | User | Remove item from cart |
+
+**Example Request Body — Add to Cart:**
+
+```json
+{
+  "productId": "PRODUCT_ID",
+  "quantity": 1
+}
+```
+
+### Order APIs
+
+**Base URL:** `/api/orders`
+
+| Method | Route | Auth | Description |
+|---|---|---|---|
+| `POST` | `/api/orders` | User | Place order from cart |
+| `GET` | `/api/orders/my` | User | List personal orders |
+| `GET` | `/api/orders/:id` | User/Admin | Get single order |
+| `GET` | `/api/orders` | Admin | List all orders |
+| `PUT` | `/api/orders/:id/status` | Admin | Update order status |
+
+**Example Request Body — Place Order:**
+
+```json
+{
+  "shippingAddress": "Your shipping address"
+}
+```
+
+**Example Request Body — Update Order Status:**
+
+```json
+{
+  "status": "shipped"
+}
+```
+
+## 🔒 Security
+
+- Passwords are hashed using `bcryptjs`.
+- JWT tokens are used for authentication.
+- Protected routes require a valid JWT token.
+- Admin routes require admin authorization.
+- Sensitive credentials are stored in environment variables.
+- The `.env` file should never be committed to GitHub.
+
+## 🔮 Future Enhancements
+
+- Email OTP verification during registration
+- Forgot password and password reset using email OTP
+- Payment gateway integration using Razorpay or Stripe
+- Product image uploads using Cloudinary and Multer
+- Automated backend testing using Jest and Supertest
+- Frontend testing using React Testing Library
+- Deployment to a cloud hosting platform
+
+## 💳 Payment Integration
+
+Payment gateway integration is not included yet. The application currently focuses on the core e-commerce workflow, including authentication, product management, cart operations, and order management.
+
+## 👨‍💻 Author
+
+**Developed as a MERN Stack Full-Stack E-Commerce Project.**
